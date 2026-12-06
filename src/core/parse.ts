@@ -152,6 +152,10 @@ export function parseConfig(raw: unknown): ParsedModel {
   } else if (pattern && windowRaw !== undefined) {
     types = Array.from({ length: numLayers }, (_, i) => ((i + 1) % pattern === 0 ? 'full_attention' : 'sliding_attention'))
     notes.push({ key: 'note.fromPattern', vars: { n: pattern }, level: 'info' })
+  } else if ((raw['model_type'] ?? c['model_type']) === 'gemma2' && windowRaw !== undefined && !slidingOff) {
+    // Gemma 2: transformers alternates sliding (even index) and full (odd index) layers by default.
+    types = Array.from({ length: numLayers }, (_, i) => ((i + 1) % 2 !== 0 ? 'sliding_attention' : 'full_attention'))
+    notes.push({ key: 'note.gemma2Alternating', vars: { window: windowRaw }, level: 'info' })
   } else if (windowRaw !== undefined && !slidingOff) {
     // Mistral style: only `sliding_window` is given and every layer uses it.
     types = Array.from({ length: numLayers }, () => 'sliding_attention')

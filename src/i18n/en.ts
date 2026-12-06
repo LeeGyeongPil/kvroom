@@ -149,6 +149,7 @@ export const en = {
   'note.layerTypes': 'Layer types read from layer_types.',
   'note.fromInterval': 'Layer types derived from full_attention_interval = {n}: every {n}th layer is full attention, the rest are linear.',
   'note.fromPattern': 'Layer types derived from sliding_window_pattern = {n}: every {n}th layer is full attention.',
+  'note.gemma2Alternating': 'Gemma 2 config without layer_types: layers alternate sliding window ({window}) and full attention, starting with sliding.',
   'note.allSliding': 'Only sliding_window ({window}) is given: every layer is treated as sliding window.',
   'note.slidingDisabled': 'sliding_window is set but use_sliding_window is false: every layer is full attention.',
   'note.gemma4Global': 'Gemma 4 global layers use their own KV head count and head size. How the engine stores them varies by version: treat as an estimate.',

@@ -151,6 +151,7 @@ export const ko: Record<MessageKey, string> = {
   'note.layerTypes': '층 종류를 layer_types 에서 읽었습니다.',
   'note.fromInterval': 'full_attention_interval = {n} 에서 층 종류를 유도했습니다: {n}번째마다 전체 어텐션, 나머지는 선형입니다.',
   'note.fromPattern': 'sliding_window_pattern = {n} 에서 층 종류를 유도했습니다: {n}번째마다 전체 어텐션입니다.',
+  'note.gemma2Alternating': 'layer_types 가 없는 Gemma 2 config: 슬라이딩 윈도({window})와 전체 어텐션이 번갈아 나옵니다(0번 층이 슬라이딩).',
   'note.allSliding': 'sliding_window({window})만 있어 모든 층을 슬라이딩 윈도로 봅니다.',
   'note.slidingDisabled': 'sliding_window 는 있지만 use_sliding_window 가 false 라서 모든 층이 전체 어텐션입니다.',
   'note.gemma4Global': 'Gemma 4 전역 층은 별도의 KV 헤드 수와 헤드 크기를 씁니다. 엔진이 저장하는 방식은 버전마다 달라 추정으로 보세요.',

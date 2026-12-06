@@ -79,3 +79,16 @@ test('qwen3-next linear state adds blocks per request (estimate)', () => {
   assert.ok(p.stateBlocksPerRequest > 0)
   assert.equal(p.blocksPerRequest, p.groups.reduce((s, g) => s + g.blocksPerRequest, 0) + p.stateBlocksPerRequest)
 })
+
+test('gemma-2-9b on L4 with fixed 4 GiB, len 8192, 8 seqs: only 1 sequence fits', async () => {
+  const { compute } = await import('../src/ui/compute.ts')
+  const common = {
+    engine: 'vllm', maxNumBatchedTokens: 2048, blockSize: 16, pageSize: 1, swaRatio: 0.8,
+    utilization: 0.9, reserveGiB: 2, budgetMode: 'fixed', fixedGiB: 4, len: 8192, seqs: 8,
+    weightBytes: 18.5e9, logFacts: null, tokenDefinition: 'auto',
+  }
+  const setup = { gpu: 'L4', customGB: 24, tp: 1, kvDtype: 'auto' }
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const c = compute(loadModel('gemma-2-9b'), common as any, setup as any)
+  assert.equal(c.maxSeqs, 1)
+})

@@ -89,3 +89,26 @@ test('missing required fields throw CONFIG_INVALID with the field name', () => {
   assert.throws(() => parseConfig([]), (e: unknown) => e instanceof KvroomError && e.code === 'CONFIG_INVALID')
   assert.throws(() => parseConfig({ num_hidden_layers: 2, num_attention_heads: 4 }), (e: unknown) => e instanceof KvroomError)
 })
+
+test('gemma-2-9b: layers alternate sliding and full, starting with sliding', () => {
+  const m = loadModel('gemma-2-9b')
+  assert.deepEqual(layerMix(m), { sliding: 21, full: 21 })
+  assert.equal(m.layers[0]?.kind, 'sliding')
+  assert.equal(m.layers[1]?.kind, 'full')
+  assert.ok(m.notes.some((n) => n.key === 'note.gemma2Alternating'))
+})
+
+test('sliding_window-only config without model_type or with another type stays all sliding', () => {
+  const base = loadConfig('gemma-2-9b') as Record<string, unknown>
+  const { model_type: _drop, ...noType } = base
+  assert.deepEqual(layerMix(parseConfig(noType)), { sliding: 42 })
+  assert.deepEqual(layerMix(parseConfig({ ...base, model_type: 'mistral' })), { sliding: 42 })
+})
+
+test('gemma2 with layer_types or sliding_window_pattern keeps the explicit description', () => {
+  const base = loadConfig('gemma-2-9b') as Record<string, unknown>
+  const types = Array.from({ length: 42 }, () => 'full_attention')
+  assert.deepEqual(layerMix(parseConfig({ ...base, layer_types: types })), { full: 42 })
+  assert.deepEqual(layerMix(parseConfig({ ...base, sliding_window_pattern: 6 })), { sliding: 35, full: 7 })
+  assert.deepEqual(layerMix(parseConfig({ ...base, use_sliding_window: false })), { full: 42 })
+})
