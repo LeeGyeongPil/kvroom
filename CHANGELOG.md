@@ -3,7 +3,10 @@
 All notable changes to this project are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [0.1.2] - 2026-12-06
+
+### Fixed
+- Gemma-2 configs (`model_type` `gemma2` with only `sliding_window`) are now read as alternating sliding / full layers instead of all sliding, so the concurrency estimate is no longer too high (Gemma-2-9B, vLLM, L4, 4 GiB, length 8192: 2 -> 1 requests).
 
 ## [0.1.1] - 2026-11-27
 

@@ -26,7 +26,7 @@ npm install
 npm run dev
 ```
 ```text
-> kvroom@0.1.0 dev
+> kvroom@0.1.2 dev
 > vite
 
   VITE v8.4.0  ready in 779 ms
@@ -154,6 +154,7 @@ vLLM 규칙은 vLLM 0.34.0 과 SGLang 0.5.23 의 소스(2026-11-27 확인)를 �
 ## 한계
 - 활성값·CUDA 그래프 메모리는 예측하지 않고 직접 정하는 여유분입니다(기본 GPU당 2 GiB).
 - 선형 어텐션 층(Qwen3-Next)과 Gemma 4 전역 층은 "중간(추정)" 신뢰도로 표시됩니다. 엔진의 저장 방식이 버전마다 다릅니다.
+- Gemma-2 config 는 `sliding_window` 만 적혀 있어, kvroom 은 Hugging Face Gemma-2 설정처럼 0번부터 세어 짝수 번째 층은 슬라이딩, 홀수 번째 층은 전체 어텐션으로 번갈아 읽고 안내 문구를 보여 줍니다.
 - GPU 메모리 크기는 제조사 사양값이고 실제 쓸 수 있는 양은 더 적습니다.
 - 규칙은 위 엔진 버전을 따릅니다. 엔진은 바뀌므로 로그 보정 칸으로 내 서버의 시작 로그와 다시 맞춰 보세요.
 
@@ -174,7 +175,7 @@ vLLM 규칙은 vLLM 0.34.0 과 SGLang 0.5.23 의 소스(2026-11-27 확인)를 �
 
 ## 개발·기여
 ```bash
-npm test        # 테스트 82개, node:test, 네트워크 없음
+npm test        # 테스트 86개, node:test, 네트워크 없음
 npm run build   # 타입 검사와 정적 빌드
 npm run lint
 ```

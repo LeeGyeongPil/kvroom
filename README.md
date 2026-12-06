@@ -26,7 +26,7 @@ npm install
 npm run dev
 ```
 ```text
-> kvroom@0.1.0 dev
+> kvroom@0.1.2 dev
 > vite
 
   VITE v8.4.0  ready in 779 ms
@@ -154,6 +154,7 @@ Receipt B also shows why one dense formula fails: it gives 1.42x for a setup the
 ## Limits
 - Activation and CUDA-graph memory are a reserve you set (default 2 GiB per GPU), not predicted.
 - Linear-attention layers (Qwen3-Next) and Gemma 4 global layers are marked "medium (estimate)": the engines' storage details vary by version.
+- Gemma-2 configs list only `sliding_window`; kvroom reads them as alternating layers (even index sliding, odd index full, counting layers from 0), as the Hugging Face Gemma-2 config does, and shows a note.
 - GPU memory sizes are vendor spec values; usable memory is lower.
 - Rules follow the engine versions above. Engines change; re-check against your own start-up log with the calibration box.
 
@@ -174,7 +175,7 @@ Receipt B also shows why one dense formula fails: it gives 1.42x for a setup the
 
 ## Development
 ```bash
-npm test        # 82 tests, node:test, no network
+npm test        # 86 tests, node:test, no network
 npm run build   # type-check and static build
 npm run lint
 ```
